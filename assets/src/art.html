@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- Source for the README banner and the social preview image. Render with render.mjs.
+     ?theme=light|dark  ?kind=banner|social -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #f6f4ef; --ink: #0c1b2a; --ink-2: #3d4f61; --ink-3: #4a5d70; --line: #c9d2da;
+    --amber: #ffb224; --amber-text: #8a5700; --done: #0c1b2a;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1b2a; --ink: #e9eef2; --ink-2: #aebecb; --ink-3: #8fa3b3; --line: #33475c;
+    --amber: #ffb224; --amber-text: #ffb224; --done: #e9eef2;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--bg); }
+  /* The banner sits on GitHub's own page color, so it gets rounded corners on a clear background. */
+  :root[data-kind="banner"], :root[data-kind="banner"] body { background: transparent; }
+  :root[data-kind="banner"] .art { background: var(--bg); border-radius: 20px; }
+  body { font-family: "Avenir Next", Avenir, Futura, "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .art { width: 1280px; height: 360px; display: grid; grid-template-columns: 1fr 520px; align-items: center; padding: 0 72px; gap: 48px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand span { font-weight: 600; font-size: 22px; letter-spacing: 0.14em; }
+  .brand i { color: var(--amber); font-style: normal; }
+  h1 { font-weight: 700; font-size: 68px; line-height: 1.02; letter-spacing: -0.02em; margin-top: 26px; }
+  p.lede { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 23px; line-height: 1.4; color: var(--ink-2); margin-top: 16px; max-width: 19em; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  svg text { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+  /* Social preview: the same two columns in a 1280 x 640 frame, with room at the edges
+     because link previews crop. */
+  :root[data-kind="social"] .art { height: 640px; grid-template-columns: 1fr 500px; padding: 0 96px; gap: 40px; }
+  :root[data-kind="social"] h1 { font-size: 84px; }
+  :root[data-kind="social"] p.lede { font-size: 28px; max-width: 17em; }
+  :root[data-kind="social"] .brand span { font-size: 26px; }
+</style>
+</head>
+<body>
+<div class="art">
+  <div>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 72 72" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 12 L26 26 M26 14 L26 26 L14 26"/><path d="M60 12 L46 26 M46 14 L46 26 L58 26"/>
+          <path d="M12 60 L26 46 M14 46 L26 46 L26 58"/><path d="M60 60 L46 46 M58 46 L46 46 L46 58"/>
+        </g>
+        <circle cx="36" cy="36" r="8" fill="#ffb224"/>
+      </svg>
+      <span>Muster<i>.</i></span>
+    </div>
+    <h1>Agent skills</h1>
+    <p class="lede">Security reviews your coding agent can run before you ship.</p>
+  </div>
+
+  <!-- A few lines of code, with the Muster reticle closing on the one that matters. -->
+  <svg class="code" viewBox="0 0 520 220" role="img" aria-label="Five lines of code. One line, a database lookup by id alone, is framed and marked: no owner check.">
+    <g font-size="17" fill="var(--ink-3)">
+      <text x="34" y="44">const invoice = await db.invoice</text>
+      <text x="55" y="76">.findUnique({</text>
+      <text x="55" y="166">});</text>
+      <text x="34" y="198">return json(invoice);</text>
+    </g>
+    <text x="76" y="125" font-size="17" font-weight="600" fill="var(--ink)">where: { id: params.id },</text>
+    <!-- reticle corners around the line -->
+    <g fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M56 112 L56 98 L70 98"/><path d="M352 98 L366 98 L366 112"/>
+      <path d="M56 126 L56 140 L70 140"/><path d="M352 140 L366 140 L366 126"/>
+    </g>
+    <circle cx="394" cy="119" r="8" fill="var(--amber)"/>
+    <text x="412" y="114" font-size="14" font-weight="600" fill="var(--amber-text)">no owner</text>
+    <text x="412" y="133" font-size="14" font-weight="600" fill="var(--amber-text)">check</text>
+  </svg>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.dataset.theme = q.get("theme") || "light";
+  document.documentElement.dataset.kind = q.get("kind") || "banner";
+</script>
+</body>
+</html>
