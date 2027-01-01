@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  Twelve security reviews, written for coding agents.<br>
-  They read your code, tell you what is wrong, and say how to fix it.
+  Security skills for coding agents.<br>
+  Twelve reviews that read your code, and three that put Muster to work on it.
 </p>
 
 <p align="center">
@@ -75,9 +75,19 @@ Then ask in plain words. "Is this safe to deploy?" or "Check my Supabase policie
 | [fix-exposed-secrets](skills/fix-exposed-secrets/SKILL.md) | Decides whether a key is really a secret, then rotates, removes and checks the damage in the right order. |
 | [add-security-to-precommit](skills/add-security-to-precommit/SKILL.md) | Sets up a secret scanner before every commit, tuned so nobody learns to bypass it. |
 
+### With Muster
+
+These three use the [Muster MCP server](https://www.mustersecurity.com/docs/mcp?utm_source=agent-skills&utm_medium=readme). The first one walks you through connecting it.
+
+| Skill | What it does |
+| --- | --- |
+| [muster-first-scan](skills/muster-first-scan/SKILL.md) | Connects Muster, scans your GitHub repository, waits for the result and reports what is exploitable. |
+| [muster-fix-finding](skills/muster-fix-finding/SKILL.md) | Explains one finding, fixes the cause wherever it appears, adds a test and closes the finding. |
+| [muster-security-review](skills/muster-security-review/SKILL.md) | Your score, open findings by severity, and what to fix first. |
+
 ## What to expect
 
-- **No account and no network.** Every skill works from the files in your repository. Nothing is uploaded.
+- **No account and no network for the twelve reviews.** They work from the files in your repository. Nothing is uploaded.
 - **Plain findings.** File and line, what it means, and the fix, most serious first.
 - **Honest limits.** A code review cannot show whether your running app lets one user reach another user's data. Each skill says so, and tells you how to test it yourself with two accounts.
 
@@ -85,7 +95,7 @@ Then ask in plain words. "Is this safe to deploy?" or "Check my Supabase policie
 
 [Muster](https://www.mustersecurity.com/?utm_source=agent-skills&utm_medium=readme) picks up where a code review stops. Its AI agents attack your app the way a real attacker would and show which findings are exploitable, each with the request that proves it and the fix.
 
-A GitHub repository can be scanned right away. A live site is tested only after you verify that you control the domain.
+A GitHub repository can be scanned right away. A live site is tested only after you verify that you control the domain. To start from your agent, install `muster-first-scan` and say "scan this repo with Muster".
 
 ## Contributing
 
